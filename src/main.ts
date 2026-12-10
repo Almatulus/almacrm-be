@@ -1,3 +1,4 @@
+import { StandardSchemaValidationPipe } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
 import { AppModule, ObserveInstrument } from './app.module.js';
 import { appConfig } from './config/app.config.js';
@@ -10,6 +11,7 @@ async function bootstrap() {
 
   app.setGlobalPrefix(appConfig.globalPrefix);
   app.enableCors(corsConfig);
+  app.useGlobalPipes(new StandardSchemaValidationPipe());
 
   await app.listen(appConfig.port);
 }
